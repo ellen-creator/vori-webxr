@@ -72,7 +72,7 @@ let startTime = performance.now();
 let gate = 0;
 const urlParams = new URLSearchParams(location.search);
 let forceCue = urlParams.get('force') === '1';
-let timeOffset = parseFloat(urlParams.get('start') || '55');
+let timeOffset = parseFloat(urlParams.get('start') || '68');
 
 fetch('vori_replay.json')
   .then(r => r.json())
@@ -188,7 +188,7 @@ const forceBtn = document.getElementById('forceBtn');
 const jumpBtn = document.getElementById('jumpBtn');
 const shapeBtn = document.getElementById('shapeBtn');
 forceBtn.textContent = 'Force cue: ' + (forceCue ? 'ON' : 'OFF');
-log('Options: ?start=55 (overload at about 20 s), ?force=1 (cue on)');
+log('Options: ?start=68 (overload at about 20 s), ?force=1 (cue on), ?view=parent (report)');
 forceBtn.addEventListener('click', () => {
   forceCue = !forceCue;
   forceBtn.textContent = 'Force cue: ' + (forceCue ? 'ON' : 'OFF');
